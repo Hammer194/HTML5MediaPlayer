@@ -14,7 +14,7 @@
  * Uses UE5's FMediaSoundGenerator internally.
  */
 UCLASS(ClassGroup = Media, meta = (BlueprintSpawnableComponent))
-class HTML5MEDIAPLAYER_API UHTML5MediaSoundComponent : public UMediaSoundComponent
+class HTML5MEDIASOUND_API UHTML5MediaSoundComponent : public UMediaSoundComponent
 {
     GENERATED_BODY()
 

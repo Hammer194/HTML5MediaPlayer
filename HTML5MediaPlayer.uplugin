@@ -21,6 +21,11 @@
       "PlatformAllowList": [ "HTML5" ]
     },
     {
+      "Name": "HTML5MediaSound",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
       "Name": "HTML5MediaInfo",
       "Type": "Editor",
       "LoadingPhase": "Default"

@@ -7,16 +7,6 @@ public class HTML5MediaPlayer : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-        // Enables the optional ALAudio integration for UHTML5MediaSoundComponent.
-        //
-        // When enabled, an ALAudio build with Procedural/RealTime audio support can use UHTML5MediaSoundComponent to play
-        // media as 3D spatial audio. This implementation routes PCM audio through JavaScript -> UE -> JavaScript, which
-        // introduces additional overhead and can cause audio buffer underruns.
-        //
-        // Keep disabled by default. For regular 2D media playback, prefer IMediaPlayer::SetNativeVolume() to control native
-        // audio playback without routing PCM audio through UE.
-        PublicDefinitions.Add("WITH_HTML5MEDIAPLAYER_AUDIO_IMPL=0");
-
         bool bIsWebGPU = false;
         if (bIsWebGPU)
         {
@@ -37,14 +27,13 @@ public class HTML5MediaPlayer : ModuleRules
             "Engine", 
             "Media", 
             "MediaAssets",
-            "AudioMixer", 
             "MediaUtils", 
             "RenderCore",
             "RHI",
         });
 
         PrivateDependencyModuleNames.AddRange(new string[] {
-            
+            "HTML5MediaSound"
         });
 
     }
